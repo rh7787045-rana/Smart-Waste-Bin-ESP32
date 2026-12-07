@@ -145,6 +145,8 @@ The value is constrained to 0–100%. This is an estimate; irregular waste surfa
 ```text
 Smart-Waste-Bin-ESP32/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── bug_report.md
 │   └── workflows/
 │       └── arduino-ci.yml
 ├── docs/
@@ -157,6 +159,8 @@ Smart-Waste-Bin-ESP32/
 │   ├── secrets.example.h
 │   └── smart_waste_bin.ino
 ├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
