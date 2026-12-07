@@ -57,6 +57,7 @@ float fillPercent = 0.0;
 bool sensor1Valid = false;
 bool sensor2Valid = false;
 bool lidIsOpen = false;
+bool handTriggerArmed = true; // require the hand to move away before another automatic opening
 unsigned long lidOpenedAt = 0;
 unsigned long lastSensorRead = 0;
 unsigned long lastSerialPrint = 0;
@@ -124,7 +125,7 @@ async function refresh(){
   document.getElementById('bar').style.width=(d.fillValid?d.fillPercent:0)+'%';
   document.getElementById('bar').style.background=d.isFull?'var(--red)':'var(--green)';
   document.getElementById('fillStatus').textContent=d.fillValid?(d.isFull?'BIN ALMOST FULL':'BIN NOT FULL'):'Fill sensor unavailable';
-  document.getElementById('fillStatus').className='status '+(d.isFull?'red':'green');
+  document.getElementById('fillStatus').className='status '+(d.fillValid?(d.isFull?'red':'green'):'');
   document.getElementById('fillDistance').textContent=d.fillValid?d.fillDistanceCm.toFixed(1)+' cm':'No reading';
   document.getElementById('handDistance').textContent=d.handValid?d.handDistanceCm.toFixed(1)+' cm':'No reading';
   document.getElementById('lid').textContent=d.lidOpen?'OPEN':'CLOSED';
@@ -165,7 +166,16 @@ void setLid(bool open) {
 }
 
 void updateLeds() {
-  bool full = sensor2Valid && fillPercent >= FULL_THRESHOLD_PERCENT;
+  // A failed fill sensor must not be shown as a healthy/green bin.
+  if (!sensor2Valid) {
+    digitalWrite(LED_GREEN_1, LOW);
+    digitalWrite(LED_GREEN_2, LOW);
+    digitalWrite(LED_RED_1, LOW);
+    digitalWrite(LED_RED_2, LOW);
+    return;
+  }
+
+  bool full = fillPercent >= FULL_THRESHOLD_PERCENT;
   digitalWrite(LED_GREEN_1, full ? LOW : HIGH);
   digitalWrite(LED_GREEN_2, full ? LOW : HIGH);
   digitalWrite(LED_RED_1, full ? HIGH : LOW);
@@ -201,8 +211,8 @@ void handleStatus() {
   json += "\"fillPercent\":" + String(fillPercent, 1) + ",";
   json += "\"isFull\":" + String(full ? "true" : "false") + ",";
   json += "\"lidOpen\":" + String(lidIsOpen ? "true" : "false") + ",";
-  json += "\"greenLeds\":" + String(full ? "false" : "true") + ",";
-  json += "\"redLeds\":" + String(full ? "true" : "false");
+  json += "\"greenLeds\":" + String(sensor2Valid && !full ? "true" : "false") + ",";
+  json += "\"redLeds\":" + String(sensor2Valid && full ? "true" : "false");
   json += "}";
   server.send(200, "application/json", json);
 }
@@ -266,8 +276,14 @@ void loop() {
     lastSensorRead = now;
     readSensors();
 
-    if (sensor1Valid && handDistanceCm <= HAND_OPEN_DISTANCE_CM && !lidIsOpen) {
+    // Open once per hand approach. Rearm only after the hand moves clearly away.
+    if (sensor1Valid && handDistanceCm > HAND_OPEN_DISTANCE_CM + 5.0f) {
+      handTriggerArmed = true;
+    }
+    if (sensor1Valid && handDistanceCm <= HAND_OPEN_DISTANCE_CM &&
+        handTriggerArmed && !lidIsOpen) {
       setLid(true);
+      handTriggerArmed = false;
     }
   }
 
