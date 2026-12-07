@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="850" fill="#fff"/>
+<style>.t{font:bold 26px Arial;fill:#172033}.s{font:15px Arial;fill:#263449}.b{fill:#e2e8f0;stroke:#334155;stroke-width:2}.c{fill:#fff7ed;stroke:#c2410c;stroke-width:2;stroke-dasharray:7 5}.g{fill:#dcfce7;stroke:#15803d;stroke-width:2}.line{stroke:#64748b;stroke-width:2;fill:none}</style>
+<text x="40" y="45" class="t">Conceptual 2-Layer PCB Placement — ESP32-WROOM-32</text>
+<text x="40" y="75" class="s">Placement concept only. Not a routed PCB or fabrication output. Dimensions and footprints require library verification.</text>
+<rect x="150" y="130" width="900" height="600" rx="18" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+<rect x="470" y="130" width="260" height="150" class="c"/>
+<text x="600" y="180" text-anchor="middle" class="s">ANTENNA KEEP-OUT</text>
+<text x="600" y="205" text-anchor="middle" class="s">No copper / components / vias</text>
+<rect x="480" y="300" width="240" height="260" rx="8" class="b"/>
+<text x="600" y="350" text-anchor="middle" class="s">ESP32-WROOM-32</text>
+<text x="600" y="375" text-anchor="middle" class="s">38 castellated pads</text>
+<text x="600" y="400" text-anchor="middle" class="s">Center GND pad 39</text>
+<rect x="190" y="180" width="200" height="95" class="g"/><text x="290" y="220" text-anchor="middle" class="s">HC-SR04 HAND</text><text x="290" y="245" text-anchor="middle" class="s">4-pin connector</text>
+<rect x="190" y="570" width="200" height="95" class="g"/><text x="290" y="610" text-anchor="middle" class="s">HC-SR04 FILL</text><text x="290" y="635" text-anchor="middle" class="s">4-pin connector</text>
+<rect x="810" y="180" width="200" height="95" class="g"/><text x="910" y="220" text-anchor="middle" class="s">SERVO</text><text x="910" y="245" text-anchor="middle" class="s">3-pin connector</text>
+<rect x="810" y="570" width="200" height="95" class="g"/><text x="910" y="610" text-anchor="middle" class="s">POWER INPUTS</text><text x="910" y="635" text-anchor="middle" class="s">5V main + servo 5V</text>
+<rect x="450" y="600" width="300" height="80" class="b"/><text x="600" y="635" text-anchor="middle" class="s">3V3 buck module socket</text><text x="600" y="658" text-anchor="middle" class="s">Keep away from antenna</text>
+<rect x="455" y="700" width="290" height="20" fill="#dbeafe" stroke="#1d4ed8"/><text x="600" y="716" text-anchor="middle" class="s">UART / BOOT / RESET access at board edge</text>
+<path d="M390 225 H450 V330 H480 M390 615 H450 V500 H480 M720 330 H770 V225 H810 M720 500 H770 V615 H810" class="line"/>
+<text x="40" y="790" class="s">Routing concept: continuous GND plane on bottom except antenna keepout; separate high-current servo path from 3V3 logic.</text>
+<text x="40" y="818" class="s">Final board outline, mounting holes, clearances, trace widths, copper pours and 3D model must be validated in Altium.</text>
+</svg>
