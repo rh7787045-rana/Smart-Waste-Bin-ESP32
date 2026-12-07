@@ -19,6 +19,7 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <ESP32Servo.h>
+#include "secrets.h"
 
 /// ---------------- PIN CONFIGURATION ----------------
 const int TRIG_HAND = 5;
@@ -45,8 +46,8 @@ const unsigned long LID_OPEN_TIME_MS = 3000;
 const unsigned long SENSOR_INTERVAL_MS = 250;
 const unsigned long SERIAL_INTERVAL_MS = 2000;
 
-const char* AP_SSID = "SmartWasteBin";
-const char* AP_PASSWORD = "WasteBin123";
+const char* AP_SSID = WIFI_AP_SSID;
+const char* AP_PASSWORD = WIFI_AP_PASSWORD;
 
 WebServer server(80);
 Servo lidServo;
