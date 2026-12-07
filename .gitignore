@@ -1,0 +1,6 @@
+*.elf
+*.bin
+*.map
+.vscode/
+.idea/
+.DS_Store
