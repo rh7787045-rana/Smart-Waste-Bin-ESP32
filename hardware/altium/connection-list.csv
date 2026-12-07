@@ -1,23 +1,55 @@
 Ref,Pin/Terminal,Net,Notes
-U1,GPIO5,HAND_TRIG,Hand HC-SR04 TRIG
-U1,GPIO4,HAND_ECHO,Hand HC-SR04 ECHO via 1k/2k divider
-U1,GPIO19,FILL_TRIG,Fill HC-SR04 TRIG
-U1,GPIO18,FILL_ECHO,Fill HC-SR04 ECHO via 1k/2k divider
-U1,GPIO23,SERVO_SIG,SG90 signal
-U1,GPIO27,GREEN_1,Series resistor then LED anode
-U1,GPIO25,GREEN_2,Series resistor then LED anode
-U1,GPIO26,RED_1,Series resistor then LED anode
-U1,GPIO33,RED_2,Series resistor then LED anode
-J1,5V,5V_SENSOR,HC-SR04 supply
-J1,GND,GND,Common ground
-J2,5V,5V_SERVO,External regulated servo supply
-J2,GND,GND,Common ground with ESP32
-J2,SIG,SERVO_SIG,SG90 signal
-R1,1k,HC1_ECHO_DIV_TOP,Series from hand ECHO to GPIO4 node
-R2,2k,HAND_ECHO_TO_GND,From GPIO4 node to GND
-R3,1k,HC2_ECHO_DIV_TOP,Series from fill ECHO to GPIO18 node
-R4,2k,FILL_ECHO_TO_GND,From GPIO18 node to GND
-R5,220R,GREEN_1_RES,LED current limiting
-R6,330R,GREEN_2_RES,LED current limiting
-R7,220R,RED_1_RES,LED current limiting
-R8,330R,RED_2_RES,LED current limiting
+U1,1 GND,GND,Module ground
+U1,2 3V3,3V3,Regulated 3.3V rail
+U1,3 EN,ESP_EN,10k pull-up to 3V3 and RESET switch to GND
+U1,9 IO33,RED_2,LED series resistor then LED to GND
+U1,10 IO25,GREEN_2,LED series resistor then LED to GND
+U1,11 IO26,RED_1,LED series resistor then LED to GND
+U1,12 IO27,GREEN_1,LED series resistor then LED to GND
+U1,26 IO4,HAND_ECHO,Via dedicated 1k/2k divider
+U1,29 IO5,HAND_TRIG,Hand HC-SR04 TRIG
+U1,30 IO18,FILL_ECHO,Via dedicated 1k/2k divider
+U1,31 IO19,FILL_TRIG,Fill HC-SR04 TRIG
+U1,34 RXD0,UART_RX,Connect to USB-UART TX at 3.3V logic
+U1,35 TXD0,UART_TX,Connect to USB-UART RX at 3.3V logic
+U1,37 IO23,SERVO_SIG,SG90 signal input
+U1,38 GND,GND,Module ground
+U1,39 GND,GND,Central exposed ground pad
+U1,15 GND,GND,Module ground
+J1,1 5V,5V_SENSOR,HC-SR04 VCC distribution
+J1,2 GND,GND,Common ground
+J2,1 5V_SERVO,5V_SERVO,Separate regulated servo supply
+J2,2 GND,GND,Common ground
+J2,3 SIG,SERVO_SIG,SG90 signal
+J3,1 VCC,5V_SENSOR,Hand HC-SR04 VCC
+J3,2 TRIG,HAND_TRIG,Hand sensor trigger
+J3,3 ECHO,HAND_ECHO_RAW,Hand sensor echo through divider
+J3,4 GND,GND,Common ground
+J4,1 VCC,5V_SENSOR,Fill HC-SR04 VCC
+J4,2 TRIG,FILL_TRIG,Fill sensor trigger
+J4,3 ECHO,FILL_ECHO_RAW,Fill sensor echo through divider
+J4,4 GND,GND,Common ground
+J5,1 VIN_5V,5V_MAIN,Input to 3.3V buck regulator subassembly
+J5,2 GND,GND,Common ground
+J6,1 VIN_5V,5V_MAIN,3.3V regulator module input
+J6,2 GND,GND,3.3V regulator module ground
+J6,3 VOUT_3V3,3V3,Regulator output to ESP32
+J6,4 GND,GND,Regulator module ground
+J7,1 3V3,3V3,USB-UART logic reference only
+J7,2 GND,GND,Programming header ground
+J7,3 U0TXD,UART_TX,ESP32 TX0
+J7,4 U0RXD,UART_RX,ESP32 RX0
+R1,1k,HC1_ECHO_SERIES,Hand sensor ECHO divider top resistor
+R2,2k,HAND_ECHO_TO_GND,Hand sensor divider lower resistor
+R3,1k,HC2_ECHO_SERIES,Fill sensor ECHO divider top resistor
+R4,2k,FILL_ECHO_TO_GND,Fill sensor divider lower resistor
+R5,220R,GREEN_1_RES,Green LED 1 current limiting
+R6,330R,GREEN_2_RES,Green LED 2 current limiting
+R7,220R,RED_1_RES,Red LED 1 current limiting
+R8,330R,RED_2_RES,Red LED 2 current limiting
+R9,10k,ESP_EN_PULLUP,EN pull-up
+R10,10k,GPIO0_PULLUP,GPIO0 pull-up
+C1,10uF,3V3_DECOUPLING,Bulk decoupling close to module
+C2,100nF,3V3_DECOUPLING,High-frequency decoupling close to module
+SW1,RESET,ESP_EN,Pushbutton from EN to GND
+SW2,BOOT,GPIO0,Pushbutton from GPIO0 to GND
