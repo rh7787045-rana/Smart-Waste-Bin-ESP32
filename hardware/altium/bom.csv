@@ -1,14 +1,18 @@
 Item,Reference,Description,Qty,Notes
-1,U1,ESP32 DevKit V1 30-pin,1,Provisional controller assumption; verify exact module
-2,J1,3-pin sensor power/ground connector,1,5V and GND distribution (connector arrangement to suit harness)
-3,J2,3-pin servo connector,1,5V GND SIG
-4,J3,4-pin hand HC-SR04 connector,1,VCC TRIG ECHO GND
-5,J4,4-pin fill HC-SR04 connector,1,VCC TRIG ECHO GND
-6,R1 R3,1k ohm resistor,2,ECHO divider upper resistors
-7,R2 R4,2k ohm resistor,2,ECHO divider lower resistors
-8,R5 R7,220 ohm resistor,2,LED current limiting
-9,R6 R8,330 ohm resistor,2,LED current limiting
-10,D1 D2,Green LED,2,Status indication
-11,D3 D4,Red LED,2,Status indication
-12,J5,2-pin external 5V input connector,1,Regulated supply input; choose connector/current rating appropriately
-13,H1 H2,1x15 female header,2,For ESP32 DevKit V1 30-pin; verify row spacing and pitch
+1,U1,ESP32-WROOM-32 bare module,1,Use exact Espressif land pattern; verify suffix and module variant
+2,J5,2-pin 5V main input connector,1,Regulated 5V input; choose connector current rating
+3,U2/J6,5V-to-3.3V buck regulator module and 4-pin socket/header,1,At least 1A output peak; verify exact module pinout and datasheet
+4,J1,2-pin 5V sensor power connector,1,Sensor supply distribution
+5,J2,3-pin servo connector,1,5V GND SIG; external regulated 5V servo rail
+6,J3 J4,4-pin HC-SR04 connectors,2,VCC TRIG ECHO GND
+7,J7,4-pin UART0 programming header,1,3V3 GND TX0 RX0; use 3.3V logic adapter
+8,R1 R3,1k ohm resistor,2,HC-SR04 ECHO divider upper resistors
+9,R2 R4,2k ohm resistor,2,HC-SR04 ECHO divider lower resistors
+10,R5 R7,220 ohm resistor,2,LED current limiting
+11,R6 R8,330 ohm resistor,2,LED current limiting
+12,R9 R10,10k ohm resistor,2,EN and GPIO0 pull-ups
+13,C1,10uF capacitor,1,3.3V bulk decoupling
+14,C2,100nF capacitor,1,3.3V local decoupling
+15,SW1 SW2,Normally-open pushbutton,2,RESET and BOOT
+16,D1 D2,Green LED,2,Status indication
+17,D3 D4,Red LED,2,Status indication
