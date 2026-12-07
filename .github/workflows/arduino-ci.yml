@@ -26,5 +26,8 @@ jobs:
           arduino-cli core install esp32:esp32
           arduino-cli lib install ESP32Servo
 
+      - name: Create local example credentials for CI
+        run: cp src/secrets.example.h src/secrets.h
+
       - name: Compile firmware for ESP32 Dev Module
         run: arduino-cli compile --fqbn esp32:esp32:esp32 src/smart_waste_bin.ino
