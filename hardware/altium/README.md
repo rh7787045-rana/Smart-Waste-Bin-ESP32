@@ -1,29 +1,34 @@
-# Altium Designer Hardware Design Handoff
+# Smart Waste Bin — ESP32-WROOM-32 Bare-Module Design
 
-## Selected controller
-This reference design assumes an **ESP32 DevKit V1, 30-pin variant**, mounted on two 1x15 female headers. This is a practical default because it is a common development-board format and keeps the ESP32 module replaceable.
+## Design basis
+This revision replaces the earlier DevKit V1 assumption with the **ESP32-WROOM-32 bare module**. The design is based on the 38 castellated edge pins plus the central GND pad (pad 39). Use the exact Espressif footprint and land pattern for the purchased module variant.
 
-> **Important before PCB fabrication:** DevKit V1 clones do not all share identical board outlines, header spacing, or USB connector positions. Treat the two-header footprint as provisional until the exact physical board is measured. Do not order a PCB from this reference alone.
+Official reference: [ESP32-WROOM-32 Datasheet](https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf). The original ESP32-WROOM-32 is marked NRND by Espressif; verify that this is the exact module you have before committing the PCB.
 
-## Included files
-- `connection-list.csv` — signal-to-pin and wiring schedule.
-- `bom.csv` — preliminary bill of materials.
-- `schematic.svg` — visual wiring reference (not an editable Altium schematic).
-- `design-notes.md` — power, layout, and Altium implementation notes.
+## Included design references
+- `schematic.svg` — updated bare-module system schematic reference.
+- `pcb-placement.svg` — conceptual two-layer placement plan with antenna keepout.
+- `connection-list.csv` — module pin numbers, GPIO mapping, and peripheral wiring.
+- `bom.csv` — preliminary parts list.
+- `design-notes.md` — power, boot, programming, layout, and verification notes.
 
-## Electrical architecture
-- ESP32 DevKit V1 handles sensing, servo control, LEDs, and the local dashboard.
-- Both HC-SR04 modules are supplied from regulated 5 V.
-- Each HC-SR04 ECHO signal is reduced to a 3.3 V-safe level using a 1 kΩ / 2 kΩ divider.
-- SG90 servo uses a separate regulated 5 V supply. Its ground must be common with ESP32 ground.
-- Four status LEDs use individual current-limiting resistors.
+## Bare-module support circuitry
+The PCB design must include:
+- Stable regulated 3.3 V rail capable of at least 1 A peak capability for the ESP32 module.
+- EN pull-up and reset pushbutton.
+- GPIO0 pull-up and BOOT pushbutton.
+- UART0 programming header (3V3, GND, TX0, RX0); an external 3.3 V USB-to-UART adapter is used for programming.
+- Local decoupling close to the module 3V3 pin.
+- Ground plane and correct antenna keepout.
+- External regulated 5 V input for the sensors and a separately routed 5 V servo supply input. Grounds are common.
 
-## Altium workflow
-1. Create a new PCB project in Altium Designer.
-2. Recreate/import the circuit using `connection-list.csv` and `schematic.svg` as the design references.
-3. Assign verified schematic symbols and footprints from your installed libraries.
-4. Use two 1x15 female-header footprints for the selected DevKit, but verify pitch, row spacing, and board outline against the actual board.
-5. Keep servo 5 V current away from the ESP32 3.3 V rail. Use a wide 5 V power path and a common ground plane.
-6. Run ERC/DRC, inspect the 3D view, and verify connector polarity before fabrication.
+## Altium handoff status
+The files in this folder are engineering references and a placement concept. They are **not native Altium project documents**. In Altium, create a PCB project and reproduce the schematic using the pin map and SVG, then assign verified manufacturer/library symbols and footprints. Do not treat the conceptual placement drawing as a fabrication-ready PCB.
 
-This handoff is a design reference package; it does **not** contain native Altium `.PrjPcb`, `.SchDoc`, or `.PcbDoc` files.
+## Mandatory pre-fabrication checks
+1. Confirm module suffix and footprint against the physical part and Espressif datasheet.
+2. Keep copper, components, vias, and ground pours out of the antenna keepout region as specified by Espressif.
+3. Check all GPIO pin numbers against the module pin table.
+4. Verify 3.3 V regulator design and thermal/current capability.
+5. Verify external supply polarity, servo current rating, connector pin order, ERC, DRC, and 3D clearances.
+6. Prototype and bench-test before connecting the servo and sensors.
