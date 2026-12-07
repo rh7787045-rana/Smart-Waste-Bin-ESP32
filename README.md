@@ -83,9 +83,10 @@ Read the full [circuit and wiring guide](docs/circuit-and-wiring.md) before asse
 1. Install Arduino IDE.
 2. Install ESP32 board support using Espressif's official Arduino-ESP32 setup instructions.
 3. In Library Manager, install **ESP32Servo**.
-4. Open `src/smart_waste_bin.ino`.
-5. Select the correct ESP32 board and serial port.
-6. Compile, then upload.
+4. Copy `src/secrets.example.h` to `src/secrets.h` and change the Wi-Fi credentials.
+5. Open `src/smart_waste_bin.ino`.
+6. Select the correct ESP32 board and serial port.
+7. Compile, then upload.
 
 ### Arduino CLI build
 
@@ -93,6 +94,8 @@ Read the full [circuit and wiring guide](docs/circuit-and-wiring.md) before asse
 arduino-cli core update-index
 arduino-cli core install esp32:esp32
 arduino-cli lib install ESP32Servo
+cp src/secrets.example.h src/secrets.h
+# Edit src/secrets.h and set your own Wi-Fi credentials before uploading.
 arduino-cli compile --fqbn esp32:esp32:esp32 src/smart_waste_bin.ino
 ```
 
@@ -104,15 +107,18 @@ After uploading and powering the ESP32:
 
 | Setting | Value |
 |---|---|
-| Wi-Fi SSID | `SmartWasteBin` |
-| Wi-Fi password | `WasteBin123` |
+| Wi-Fi SSID | Set in your local `src/secrets.h` |
+| Wi-Fi password | Set in your local `src/secrets.h` |
 | Dashboard | `http://192.168.4.1` |
 
-1. Connect your phone or laptop to the ESP32's `SmartWasteBin` Wi-Fi network.
-2. If the device warns that the network has no internet, stay connected.
-3. Open `http://192.168.4.1` in a browser.
+1. Copy `src/secrets.example.h` to a new file named `src/secrets.h`.
+2. Edit `src/secrets.h` and set a unique Wi-Fi name and strong password (at least 8 characters).
+3. Compile and upload the firmware.
+4. Connect your phone or laptop to the Wi-Fi name you configured.
+5. If the device warns that the network has no internet, stay connected.
+6. Open `http://192.168.4.1` in a browser.
 
-The dashboard is hosted locally by the ESP32. It does not need internet or a cloud account. Anyone who knows the Wi-Fi password can join the local network and use its manual lid controls. Change the password in the firmware before public demonstrations.
+The dashboard is hosted locally by the ESP32. It does not need internet or a cloud account. Anyone who knows the Wi-Fi password can join the local network and use its manual lid controls. The real `src/secrets.h` file is ignored by Git and must never be committed.
 
 ## Calibration
 
@@ -148,6 +154,7 @@ Smart-Waste-Bin-ESP32/
 │   ├── system-architecture.md
 │   └── test-plan.md
 ├── src/
+│   ├── secrets.example.h
 │   └── smart_waste_bin.ino
 ├── .gitignore
 ├── LICENSE
