@@ -1,37 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
-<rect width="1200" height="820" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+<rect width="1600" height="1120" fill="#fff"/>
 <style>
-.t{font: bold 26px Arial;fill:#172033}.h{font:bold 18px Arial;fill:#172033}.s{font:15px Arial;fill:#263449}.n{font:bold 14px Arial;fill:#176b45}.box{fill:#f4f7fb;stroke:#334155;stroke-width:2}.p{fill:#fff;stroke:#64748b;stroke-width:1.5}.wire{stroke:#16835d;stroke-width:3;fill:none}.power{stroke:#d97706;stroke-width:3;fill:none}.ground{stroke:#475569;stroke-width:2.5;fill:none}
+.title{font:bold 30px Arial;fill:#172033}.sub{font:16px Arial;fill:#475569}.head{font:bold 20px Arial;fill:#172033}.txt{font:15px Arial;fill:#263449}.small{font:13px Arial;fill:#334155}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.power{stroke:#d97706;stroke-width:3;fill:none}.sig{stroke:#16835d;stroke-width:2.5;fill:none}.gnd{stroke:#475569;stroke-width:2.5;fill:none}
 </style>
-<text x="40" y="48" class="t">Smart Waste Bin — Controller Wiring Reference</text>
-<text x="40" y="76" class="s">Assumption: ESP32 DevKit V1 (30-pin). Verify the exact board footprint before PCB fabrication.</text>
-<rect x="440" y="300" width="320" height="230" rx="14" class="box"/>
-<text x="600" y="335" text-anchor="middle" class="h">ESP32 DevKit V1</text>
-<text x="465" y="372" class="s">GPIO5  — HAND_TRIG</text>
-<text x="465" y="399" class="s">GPIO4  — HAND_ECHO</text>
-<text x="465" y="426" class="s">GPIO19 — FILL_TRIG</text>
-<text x="465" y="453" class="s">GPIO18 — FILL_ECHO</text>
-<text x="465" y="480" class="s">GPIO23 — SERVO_SIG</text>
-<text x="465" y="507" class="s">GPIO27/25/26/33 — LEDs</text>
+<text x="45" y="50" class="title">SMART WASTE BIN — ESP32-WROOM-32 BARE MODULE SCHEMATIC REFERENCE</text>
+<text x="45" y="80" class="sub">GPIO assignment retained from firmware. Conceptual engineering schematic; complete ERC, footprint assignment and review in Altium before fabrication.</text>
 
-<rect x="45" y="170" width="270" height="150" rx="12" class="box"/>
-<text x="180" y="205" text-anchor="middle" class="h">HC-SR04 — HAND</text>
-<text x="70" y="240" class="s">TRIG → GPIO5</text><text x="70" y="266" class="s">ECHO → 1kΩ/2kΩ divider</text><text x="70" y="292" class="s">VCC 5V · GND common</text>
-<rect x="45" y="475" width="270" height="150" rx="12" class="box"/>
-<text x="180" y="510" text-anchor="middle" class="h">HC-SR04 — FILL</text>
-<text x="70" y="545" class="s">TRIG → GPIO19</text><text x="70" y="571" class="s">ECHO → 1kΩ/2kΩ divider</text><text x="70" y="597" class="s">VCC 5V · GND common</text>
-<rect x="885" y="170" width="270" height="150" rx="12" class="box"/>
-<text x="1020" y="205" text-anchor="middle" class="h">SG90 SERVO</text>
-<text x="910" y="240" class="s">Signal → GPIO23</text><text x="910" y="266" class="s">V+ → external regulated 5V</text><text x="910" y="292" class="s">GND → common GND</text>
-<rect x="885" y="475" width="270" height="150" rx="12" class="box"/>
-<text x="1020" y="510" text-anchor="middle" class="h">STATUS LEDs</text>
-<text x="910" y="545" class="s">Green: GPIO27 / GPIO25</text><text x="910" y="571" class="s">Red: GPIO26 / GPIO33</text><text x="910" y="597" class="s">Each LED has series resistor</text>
-<path d="M315 245 H385 V372 H440" class="wire"/><path d="M315 550 H385 V426 H440" class="wire"/>
-<path d="M760 480 H820 V245 H885" class="wire"/><path d="M760 507 H820 V550 H885" class="wire"/>
-<text x="335" y="230" class="n">HAND signals</text><text x="335" y="535" class="n">FILL signals</text><text x="785" y="230" class="n">SERVO</text><text x="785" y="535" class="n">LED outputs</text>
-<rect x="365" y="650" width="470" height="110" rx="12" class="p"/>
-<text x="600" y="680" text-anchor="middle" class="h">Power and safety notes</text>
-<text x="390" y="710" class="s">• HC-SR04 ECHO must pass through its resistor divider before ESP32 GPIO.</text>
-<text x="390" y="735" class="s">• Servo uses a separate regulated 5V supply; all grounds are common.</text>
-<path d="M600 530 V650" class="ground"/>
+<rect x="520" y="250" width="560" height="500" rx="14" class="box"/>
+<text x="800" y="288" text-anchor="middle" class="head">U1 — ESP32-WROOM-32</text>
+<text x="550" y="330" class="txt">Pin 2  3V3 ← regulated 3.3V / ≥1A peak</text>
+<text x="550" y="360" class="txt">Pin 3  EN ← 10k pull-up; RESET switch to GND</text>
+<text x="550" y="390" class="txt">Pin 25 IO0 ← 10k pull-up; BOOT switch to GND</text>
+<text x="550" y="430" class="txt">Pin 26 IO4  ← HAND_ECHO_DIV</text>
+<text x="550" y="460" class="txt">Pin 29 IO5  → HAND_TRIG</text>
+<text x="550" y="490" class="txt">Pin 30 IO18 ← FILL_ECHO_DIV</text>
+<text x="550" y="520" class="txt">Pin 31 IO19 → FILL_TRIG</text>
+<text x="550" y="550" class="txt">Pin 37 IO23 → SERVO_SIG</text>
+<text x="550" y="590" class="txt">Pin 12 IO27 → GREEN_1 · Pin 10 IO25 → GREEN_2</text>
+<text x="550" y="620" class="txt">Pin 11 IO26 → RED_1 · Pin 9 IO33 → RED_2</text>
+<text x="550" y="660" class="txt">Pins 34/35 RXD0/TXD0 ↔ UART0 programming header</text>
+<text x="550" y="700" class="txt">Pins 1, 15, 38, 39 → GND · all grounds common</text>
+
+<rect x="55" y="160" width="360" height="190" rx="12" class="box"/>
+<text x="235" y="195" text-anchor="middle" class="head">J3 — HAND HC-SR04</text>
+<text x="85" y="235" class="txt">VCC → 5V_SENSOR</text><text x="85" y="265" class="txt">TRIG ← GPIO5 (U1 pin 29)</text>
+<text x="85" y="295" class="txt">ECHO → 1kΩ / 2kΩ divider → GPIO4</text><text x="85" y="325" class="txt">GND → GND</text>
+<rect x="55" y="590" width="360" height="190" rx="12" class="box"/>
+<text x="235" y="625" text-anchor="middle" class="head">J4 — FILL HC-SR04</text>
+<text x="85" y="665" class="txt">VCC → 5V_SENSOR</text><text x="85" y="695" class="txt">TRIG ← GPIO19 (U1 pin 31)</text>
+<text x="85" y="725" class="txt">ECHO → 1kΩ / 2kΩ divider → GPIO18</text><text x="85" y="755" class="txt">GND → GND</text>
+
+<rect x="1180" y="160" width="365" height="180" rx="12" class="box"/>
+<text x="1362" y="195" text-anchor="middle" class="head">J2 — SG90 SERVO</text>
+<text x="1210" y="235" class="txt">SIG ← GPIO23 (U1 pin 37)</text><text x="1210" y="265" class="txt">V+ ← separate regulated 5V</text>
+<text x="1210" y="295" class="txt">GND → common GND</text>
+<rect x="1180" y="390" width="365" height="200" rx="12" class="box"/>
+<text x="1362" y="425" text-anchor="middle" class="head">D1–D4 — STATUS LEDs</text>
+<text x="1210" y="465" class="txt">GPIO27 → 220Ω → Green 1 → GND</text>
+<text x="1210" y="495" class="txt">GPIO25 → 330Ω → Green 2 → GND</text>
+<text x="1210" y="525" class="txt">GPIO26 → 220Ω → Red 1 → GND</text>
+<text x="1210" y="555" class="txt">GPIO33 → 330Ω → Red 2 → GND</text>
+
+<rect x="455" y="835" width="330" height="220" rx="12" class="box"/>
+<text x="620" y="870" text-anchor="middle" class="head">POWER INPUT / REGULATOR</text>
+<text x="485" y="910" class="txt">J5: regulated 5V main input</text>
+<text x="485" y="940" class="txt">J6/U2: 5V → 3.3V buck module</text>
+<text x="485" y="970" class="txt">Output ≥1A peak to ESP32 3V3</text>
+<text x="485" y="1000" class="txt">C1 10µF + C2 100nF near U1</text>
+<text x="485" y="1030" class="small">Verify module pinout and regulator specs.</text>
+
+<rect x="835" y="835" width="330" height="220" rx="12" class="box"/>
+<text x="1000" y="870" text-anchor="middle" class="head">BOOT / RESET / UART</text>
+<text x="865" y="910" class="txt">EN: 10k pull-up + RESET-to-GND</text>
+<text x="865" y="940" class="txt">GPIO0: 10k pull-up + BOOT-to-GND</text>
+<text x="865" y="970" class="txt">J7: 3V3, GND, TX0, RX0</text>
+<text x="865" y="1000" class="txt">Use 3.3V logic USB-UART adapter</text>
+<text x="865" y="1030" class="small">Manual boot/reset; no auto-program circuit.</text>
+
+<path d="M415 255 H480 V430 H520" class="sig"/><path d="M415 685 H480 V490 H520" class="sig"/>
+<path d="M1080 550 H1130 V250 H1180" class="sig"/><path d="M1080 620 H1135 V490 H1180" class="sig"/>
+<path d="M785 835 V785 H800 V750" class="power"/>
+<text x="45" y="1090" class="small">Safety: HC-SR04 ECHO is 5V logic and must be divided before ESP32 GPIO. Servo uses separate 5V supply; all grounds common.</text>
 </svg>
