@@ -1,0 +1,23 @@
+Ref,Pin/Terminal,Net,Notes
+U1,GPIO5,HAND_TRIG,Hand HC-SR04 TRIG
+U1,GPIO4,HAND_ECHO,Hand HC-SR04 ECHO via 1k/2k divider
+U1,GPIO19,FILL_TRIG,Fill HC-SR04 TRIG
+U1,GPIO18,FILL_ECHO,Fill HC-SR04 ECHO via 1k/2k divider
+U1,GPIO23,SERVO_SIG,SG90 signal
+U1,GPIO27,GREEN_1,Series resistor then LED anode
+U1,GPIO25,GREEN_2,Series resistor then LED anode
+U1,GPIO26,RED_1,Series resistor then LED anode
+U1,GPIO33,RED_2,Series resistor then LED anode
+J1,5V,5V_SENSOR,HC-SR04 supply
+J1,GND,GND,Common ground
+J2,5V,5V_SERVO,External regulated servo supply
+J2,GND,GND,Common ground with ESP32
+J2,SIG,SERVO_SIG,SG90 signal
+R1,1k,HC1_ECHO_DIV_TOP,Series from hand ECHO to GPIO4 node
+R2,2k,HAND_ECHO_TO_GND,From GPIO4 node to GND
+R3,1k,HC2_ECHO_DIV_TOP,Series from fill ECHO to GPIO18 node
+R4,2k,FILL_ECHO_TO_GND,From GPIO18 node to GND
+R5,220R,GREEN_1_RES,LED current limiting
+R6,330R,GREEN_2_RES,LED current limiting
+R7,220R,RED_1_RES,LED current limiting
+R8,330R,RED_2_RES,LED current limiting
