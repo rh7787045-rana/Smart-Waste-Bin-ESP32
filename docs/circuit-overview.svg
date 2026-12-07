@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" role="img" aria-labelledby="title desc">
+<title id="title">Smart Waste Bin ESP32 system wiring overview</title>
+<desc id="desc">Block-level wiring overview showing two HC-SR04 sensors, ESP32, SG90 servo, four status LEDs, ECHO voltage dividers and common ground.</desc>
+<defs>
+ <style>
+ .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.head{fill:#12345a}.h1{font:700 34px Arial;fill:#fff}.sub{font:18px Arial;fill:#dce8f5}
+ .title{font:700 22px Arial;fill:#12345a}.txt{font:17px Arial;fill:#243447}.small{font:14px Arial;fill:#475569}
+ .wire{fill:none;stroke:#64748b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.sig{fill:none;stroke:#2563eb;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .power{fill:none;stroke:#dc2626;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.gnd{fill:none;stroke:#111827;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .tag{fill:#eaf2fb;stroke:#bfd2e6;stroke-width:1.5}.chip{fill:#1e293b;stroke:#0f172a;stroke-width:2}.pin{font:700 16px Arial;fill:#fff}
+ </style>
+</defs>
+<rect class="bg" width="1400" height="920"/>
+<rect class="head" x="0" y="0" width="1400" height="105"/>
+<text class="h1" x="700" y="48" text-anchor="middle">SMART WASTE BIN — SYSTEM WIRING OVERVIEW</text>
+<text class="sub" x="700" y="80" text-anchor="middle">ESP32 • Dual ultrasonic sensing • Servo lid • LED status • Local Wi-Fi dashboard</text>
+
+<!-- ESP32 central -->
+<rect class="chip" x="555" y="260" width="290" height="370" rx="22"/>
+<text class="h1" x="700" y="310" text-anchor="middle" style="font-size:28px">ESP32 DEVKIT</text>
+<text class="pin" x="580" y="355">GPIO 5  — HAND TRIG</text>
+<text class="pin" x="580" y="390">GPIO 4  — HAND ECHO*</text>
+<text class="pin" x="580" y="425">GPIO 19 — FILL TRIG</text>
+<text class="pin" x="580" y="460">GPIO 18 — FILL ECHO*</text>
+<text class="pin" x="580" y="495">GPIO 23 — SERVO SIGNAL</text>
+<text class="pin" x="580" y="530">GPIO 27 / 25 — GREEN LEDs</text>
+<text class="pin" x="580" y="565">GPIO 26 / 33 — RED LEDs</text>
+<text class="pin" x="580" y="600">Wi-Fi AP + HTTP dashboard</text>
+
+<!-- Sensor 1 -->
+<rect class="panel" x="55" y="210" width="350" height="170" rx="16"/>
+<text class="title" x="230" y="248" text-anchor="middle">ULTRASONIC SENSOR 1</text>
+<text class="txt" x="85" y="285">HC-SR04 — hand detection</text>
+<text class="txt" x="85" y="318">VCC → regulated 5 V</text>
+<text class="txt" x="85" y="348">TRIG → GPIO5 • ECHO → divider → GPIO4</text>
+<path class="sig" d="M405 318 H500 V355 H555"/>
+<path class="sig" d="M405 348 H475 V390 H555"/>
+<rect class="tag" x="85" y="395" width="290" height="82" rx="12"/>
+<text class="title" x="230" y="426" text-anchor="middle" style="font-size:18px">ECHO VOLTAGE DIVIDER</text>
+<text class="small" x="230" y="453" text-anchor="middle">1 kΩ series + 2 kΩ to GND</text>
+
+<!-- Sensor 2 -->
+<rect class="panel" x="55" y="535" width="350" height="170" rx="16"/>
+<text class="title" x="230" y="573" text-anchor="middle">ULTRASONIC SENSOR 2</text>
+<text class="txt" x="85" y="610">HC-SR04 — fill-level measurement</text>
+<text class="txt" x="85" y="643">VCC → regulated 5 V</text>
+<text class="txt" x="85" y="673">TRIG → GPIO19 • ECHO → divider → GPIO18</text>
+<path class="sig" d="M405 643 H495 V425 H555"/>
+<path class="sig" d="M405 673 H485 V460 H555"/>
+<rect class="tag" x="85" y="720" width="290" height="82" rx="12"/>
+<text class="title" x="230" y="751" text-anchor="middle" style="font-size:18px">ECHO VOLTAGE DIVIDER</text>
+<text class="small" x="230" y="778" text-anchor="middle">1 kΩ series + 2 kΩ to GND</text>
+
+<!-- Servo -->
+<rect class="panel" x="990" y="210" width="350" height="170" rx="16"/>
+<text class="title" x="1165" y="248" text-anchor="middle">SG90 SERVO MOTOR</text>
+<text class="txt" x="1020" y="290">Signal → GPIO23</text>
+<text class="txt" x="1020" y="322">V+ → external regulated 5 V</text>
+<text class="txt" x="1020" y="354">GND → common GND</text>
+<path class="sig" d="M845 495 H925 V290 H990"/>
+
+<!-- LEDs -->
+<rect class="panel" x="990" y="435" width="350" height="270" rx="16"/>
+<text class="title" x="1165" y="473" text-anchor="middle">BIN STATUS LEDS</text>
+<text class="txt" x="1020" y="520">GPIO27 → 220 Ω → Green LED 1</text>
+<text class="txt" x="1020" y="558">GPIO25 → 330 Ω → Green LED 2</text>
+<text class="txt" x="1020" y="596">GPIO26 → 220 Ω → Red LED 1</text>
+<text class="txt" x="1020" y="634">GPIO33 → 330 Ω → Red LED 2</text>
+<text class="small" x="1020" y="674">Each LED cathode → GND</text>
+<path class="sig" d="M845 530 H930 V520 H990"/>
+<path class="sig" d="M845 530 H945 V558 H990"/>
+<path class="sig" d="M845 565 H960 V596 H990"/>
+<path class="sig" d="M845 565 H975 V634 H990"/>
+
+<!-- Power and ground -->
+<rect class="tag" x="470" y="690" width="460" height="95" rx="14"/>
+<text class="title" x="700" y="726" text-anchor="middle">POWER & COMMON GROUND</text>
+<text class="txt" x="700" y="756" text-anchor="middle">5 V supply for sensors + external 5 V for servo</text>
+<text class="small" x="700" y="778" text-anchor="middle">Join all grounds: ESP32, both sensors, servo supply, LEDs</text>
+<path class="power" d="M470 735 H435 V165 H950 V322 H990"/>
+<path class="gnd" d="M470 765 H420 V840 H965 V354 H990"/>
+<path class="gnd" d="M700 630 V690"/>
+
+<!-- Notes -->
+<rect class="panel" x="55" y="835" width="1290" height="65" rx="12"/>
+<text class="txt" x="80" y="862">* CRITICAL: HC-SR04 ECHO is 5 V logic. Never connect ECHO directly to ESP32; use the 1 kΩ / 2 kΩ divider.</text>
+<text class="small" x="80" y="886">GPIO23 is reserved for the servo. GPIO33 is used for Red LED 2 to avoid the duplicate GPIO23 shown in the source detail panel.</text>
+</svg>
