@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<rect width="1200" height="820" fill="#ffffff"/>
+<style>
+.t{font: bold 26px Arial;fill:#172033}.h{font:bold 18px Arial;fill:#172033}.s{font:15px Arial;fill:#263449}.n{font:bold 14px Arial;fill:#176b45}.box{fill:#f4f7fb;stroke:#334155;stroke-width:2}.p{fill:#fff;stroke:#64748b;stroke-width:1.5}.wire{stroke:#16835d;stroke-width:3;fill:none}.power{stroke:#d97706;stroke-width:3;fill:none}.ground{stroke:#475569;stroke-width:2.5;fill:none}
+</style>
+<text x="40" y="48" class="t">Smart Waste Bin — Controller Wiring Reference</text>
+<text x="40" y="76" class="s">Assumption: ESP32 DevKit V1 (30-pin). Verify the exact board footprint before PCB fabrication.</text>
+<rect x="440" y="300" width="320" height="230" rx="14" class="box"/>
+<text x="600" y="335" text-anchor="middle" class="h">ESP32 DevKit V1</text>
+<text x="465" y="372" class="s">GPIO5  — HAND_TRIG</text>
+<text x="465" y="399" class="s">GPIO4  — HAND_ECHO</text>
+<text x="465" y="426" class="s">GPIO19 — FILL_TRIG</text>
+<text x="465" y="453" class="s">GPIO18 — FILL_ECHO</text>
+<text x="465" y="480" class="s">GPIO23 — SERVO_SIG</text>
+<text x="465" y="507" class="s">GPIO27/25/26/33 — LEDs</text>
+
+<rect x="45" y="170" width="270" height="150" rx="12" class="box"/>
+<text x="180" y="205" text-anchor="middle" class="h">HC-SR04 — HAND</text>
+<text x="70" y="240" class="s">TRIG → GPIO5</text><text x="70" y="266" class="s">ECHO → 1kΩ/2kΩ divider</text><text x="70" y="292" class="s">VCC 5V · GND common</text>
+<rect x="45" y="475" width="270" height="150" rx="12" class="box"/>
+<text x="180" y="510" text-anchor="middle" class="h">HC-SR04 — FILL</text>
+<text x="70" y="545" class="s">TRIG → GPIO19</text><text x="70" y="571" class="s">ECHO → 1kΩ/2kΩ divider</text><text x="70" y="597" class="s">VCC 5V · GND common</text>
+<rect x="885" y="170" width="270" height="150" rx="12" class="box"/>
+<text x="1020" y="205" text-anchor="middle" class="h">SG90 SERVO</text>
+<text x="910" y="240" class="s">Signal → GPIO23</text><text x="910" y="266" class="s">V+ → external regulated 5V</text><text x="910" y="292" class="s">GND → common GND</text>
+<rect x="885" y="475" width="270" height="150" rx="12" class="box"/>
+<text x="1020" y="510" text-anchor="middle" class="h">STATUS LEDs</text>
+<text x="910" y="545" class="s">Green: GPIO27 / GPIO25</text><text x="910" y="571" class="s">Red: GPIO26 / GPIO33</text><text x="910" y="597" class="s">Each LED has series resistor</text>
+<path d="M315 245 H385 V372 H440" class="wire"/><path d="M315 550 H385 V426 H440" class="wire"/>
+<path d="M760 480 H820 V245 H885" class="wire"/><path d="M760 507 H820 V550 H885" class="wire"/>
+<text x="335" y="230" class="n">HAND signals</text><text x="335" y="535" class="n">FILL signals</text><text x="785" y="230" class="n">SERVO</text><text x="785" y="535" class="n">LED outputs</text>
+<rect x="365" y="650" width="470" height="110" rx="12" class="p"/>
+<text x="600" y="680" text-anchor="middle" class="h">Power and safety notes</text>
+<text x="390" y="710" class="s">• HC-SR04 ECHO must pass through its resistor divider before ESP32 GPIO.</text>
+<text x="390" y="735" class="s">• Servo uses a separate regulated 5V supply; all grounds are common.</text>
+<path d="M600 530 V650" class="ground"/>
+</svg>
