@@ -1,0 +1,14 @@
+Item,Reference,Description,Qty,Notes
+1,U1,ESP32 DevKit V1 30-pin,1,Provisional controller assumption; verify exact module
+2,J1,3-pin sensor power/ground connector,1,5V and GND distribution (connector arrangement to suit harness)
+3,J2,3-pin servo connector,1,5V GND SIG
+4,J3,4-pin hand HC-SR04 connector,1,VCC TRIG ECHO GND
+5,J4,4-pin fill HC-SR04 connector,1,VCC TRIG ECHO GND
+6,R1 R3,1k ohm resistor,2,ECHO divider upper resistors
+7,R2 R4,2k ohm resistor,2,ECHO divider lower resistors
+8,R5 R7,220 ohm resistor,2,LED current limiting
+9,R6 R8,330 ohm resistor,2,LED current limiting
+10,D1 D2,Green LED,2,Status indication
+11,D3 D4,Red LED,2,Status indication
+12,J5,2-pin external 5V input connector,1,Regulated supply input; choose connector/current rating appropriately
+13,H1 H2,1x15 female header,2,For ESP32 DevKit V1 30-pin; verify row spacing and pitch
